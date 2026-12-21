@@ -3,226 +3,380 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joshua Longoria - Portfolio</title>
+    <title>Joshua Longoria · SOC Analyst &amp; Security Researcher</title>
+    <meta name="description" content="Joshua Longoria: SOC analyst and security researcher. CS (Cybersecurity) at Texas Tech. Detection pipelines, SIEM, AI-agent and drone security.">
+    <meta name="theme-color" content="#faf8f6">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="portfolio_css.css">
+
+    <!-- Three.js is only downloaded when the 3D scene is enabled (see portfolio_js.js). -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+    <!-- Set layout classes before first paint (portfolio_js.js re-checks WebGL and corrects them). -->
+    <script>
+        (function (d) {
+            d.classList.add('js');
+            if (matchMedia('(min-width: 769px)').matches && matchMedia('(prefers-reduced-motion: no-preference)').matches) d.classList.add('has-3d');
+        })(document.documentElement);
+    </script>
+    <script src="portfolio_js.js" defer></script>
 </head>
 <body>
-    <!-- Progress Bar -->
-    <div class="progress-bar"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Navigation -->
-    <nav>
-        <ul>
-            <li><a href="#home">Portfolio</a></li>
-            <li class="nav-item hideOnMobile"><a href="#home">Home</a></li>
-            <li class="nav-item hideOnMobile"><a href="#skills">Skills</a></li>
-            <li class="nav-item hideOnMobile"><a href="#education">Education</a></li>
-            <li class="nav-item hideOnMobile"><a href="#research">Research</a></li>
-            <li class="nav-item hideOnMobile"><a href="#projects">Projects</a></li>
-            <li class="nav-item hideOnMobile"><a href="#contact">Contact</a></li>
-            <li class="menu-button" onclick="showSidebar()">
-                <a href="#">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#5f6368">
-                        <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
-                    </svg>
-                </a>
-            </li>
-        </ul>
-    </nav>
+    <!-- One fixed canvas for every 3D view (hero desk, about scan, contact). Decorative. -->
+    <canvas id="scene" aria-hidden="true"></canvas>
 
-    <!-- Mobile Sidebar -->
-    <div class="sidebar" id="sidebar">
+    <!-- ===================== Navigation ===================== -->
+    <header class="site-header">
+        <a class="brand" href="#home" aria-label="Joshua Longoria, back to top">JL</a>
+
+        <nav class="nav-pill" aria-label="Primary">
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <ul>
+                <li><a href="#about" data-nav="about">About</a></li>
+                <li><a href="#projects" data-nav="projects">Projects</a></li>
+                <li><a href="#research" data-nav="research">Research</a></li>
+                <li><a href="#contact" data-nav="contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <a class="btn btn-accent nav-cta" href="#contact">Get in touch</a>
+
+        <button class="menu-button" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor" aria-hidden="true">
+                <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Mobile sidebar (≤768px) -->
+    <div class="sidebar" id="sidebar" role="dialog" aria-modal="true" aria-label="Navigation" inert>
         <div class="sidebar-header">
             <span>Navigation</span>
-            <button class="close-btn" onclick="hideSidebar()">
-                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#5f6368">
+            <button class="close-btn" type="button" aria-label="Close menu">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor" aria-hidden="true">
                     <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/>
                 </svg>
             </button>
         </div>
         <ul class="sidebar-nav">
-            <li><a href="#home" onclick="hideSidebar()">Home</a></li>
-            <li><a href="#skills" onclick="hideSidebar()">Skills</a></li>
-            <li><a href="#education" onclick="hideSidebar()">Education</a></li>
-            <li><a href="#research" onclick="hideSidebar()">Research</a></li>
-            <li><a href="#projects" onclick="hideSidebar()">Projects</a></li>
-            <li><a href="#contact" onclick="hideSidebar()">Contact</a></li>
+            <li><a href="#about" data-nav="about">About</a></li>
+            <li><a href="#projects" data-nav="projects">Projects</a></li>
+            <li><a href="#research" data-nav="research">Research</a></li>
+            <li><a href="#contact" data-nav="contact">Contact</a></li>
         </ul>
+        <a class="btn btn-accent sidebar-cta" href="#contact">Get in touch</a>
     </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <!-- Sidebar Overlay -->
-    <div class="sidebar-overlay" id="sidebarOverlay" onclick="hideSidebar()"></div>
+    <main id="main">
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-inner">
-            <div class="profile-pic">
-                <img src="IMG_3484.jpeg" alt="Joshua Longoria">
+        <!-- ===================== Hero ===================== -->
+        <section id="home" class="hero" aria-labelledby="hero-name">
+            <div class="hero-copy">
+                <h1 id="hero-name" class="hero-name"><span>Joshua</span> <span>Longoria</span></h1>
+                <p class="hero-label">SOC Analyst · Security Researcher</p>
+                <p class="hero-intro">I investigate alerts, build detection pipelines and research AI-agent and drone security.</p>
+                <p class="scroll-hint" aria-hidden="true"><span class="scroll-mouse"><span class="scroll-wheel"></span></span>scroll to scan</p>
             </div>
-            <div class="hero-text">
-                <h1>Joshua Longoria</h1>
-                <p>Security Engineer • Cybersecurity • CS Major</p>
-                <div class="social-links">
-                    <button class="social-btn" onclick="window.open('https://www.instagram.com/hippojosh_?igsh=bDFscm02NDI4ZW1u&utm_source=qr')">
-                         <img src="Black-Instagram-Logo-Transparent.png" alt="Instagram" class="social-icon">
-                    </button>
-                    <button class="social-btn" onclick="window.open('https://www.linkedin.com/in/joshua-longoria-221885163')">
-                        <img src="10-2-linkedin-png-clipart.png" alt="LinkedIn" class="social-icon">
-                    </button>
-                    <button class="social-btn" onclick="window.open('https://github.com/JoshuaLongoria')">
-                        <img src="github-icon-1-logo-black-and-white.png" alt="GitHub" class="social-icon">
-                    </button>
+
+            <!-- 3D desk renders into this box; without 3D, the photo shows instead. -->
+            <div class="hero-visual" id="hero-visual">
+                <figure class="hero-photo">
+                    <img src="IMG_3484.jpeg" alt="Portrait of Joshua Longoria" width="900" height="900" loading="lazy" decoding="async">
+                    <figcaption class="photo-tag"><span class="dot" aria-hidden="true"></span>status: on shift</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ===================== About (scan) ===================== -->
+        <section id="about" class="about" aria-labelledby="about-title">
+            <div class="about-stage" id="about-stage">
+                <div class="about-floor" aria-hidden="true"></div>
+
+                <header class="about-head">
+                    <p class="kicker kicker--dark">// 01</p>
+                    <h2 id="about-title">About</h2>
+                </header>
+
+                <svg class="holo-lines" aria-hidden="true"></svg>
+
+                <div class="holo-cards">
+                    <article class="holo-card" id="card-id" data-anchor="head" data-at="0.88" aria-labelledby="card-id-title">
+                        <p class="holo-label">id</p>
+                        <h3 id="card-id-title" class="holo-name">Joshua</h3>
+                        <p class="holo-meta">Lubbock, TX</p>
+                    </article>
+
+                    <article class="holo-card" id="card-bio" data-anchor="chest" data-at="0.62" aria-labelledby="card-bio-title">
+                        <p class="holo-label" id="card-bio-title">bio</p>
+                        <p>CS (Cybersecurity) student at Texas Tech, graduating May 2027. I investigate alerts, build detection pipelines, and research AI-agent and drone security.</p>
+                    </article>
+
+                    <article class="holo-card" id="card-skills" data-anchor="hand" data-at="0.38" aria-labelledby="card-skills-title">
+                        <p class="holo-label" id="card-skills-title">skills</p>
+                        <ul class="holo-list">
+                            <li>Microsoft Sentinel &amp; KQL</li>
+                            <li>Zeek &amp; log analysis</li>
+                            <li>Python &amp; PyTorch</li>
+                            <li>Azure / AWS</li>
+                            <li>Active Directory &amp; Kali</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="scan-readout" aria-hidden="true">
+                    <span class="scan-word">SCAN</span>
+                    <span class="scan-count">100</span>
+                    <span class="cleared"><span class="cleared-dot"></span>CLEARED</span>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills Section -->
-    <section id="skills">
-        <h2 class="section-title">Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <div class="skill-icon python">Py</div>
-                <h3>Python</h3>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon java">Java</div>
-                <h3>Java</h3>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon cpp">C++</div>
-                <h3>C++</h3>
-                <p>My knowledge includes the core concepts of C++ such as variables, data types, control structures, functions, and arrays. Additionally, I am proficient in more advanced topics such as object-oriented programming (OOP), including classes, inheritance, polymorphism, and encapsulation.</p>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon sql">SQL</div>
-                <h3>SQL</h3>
-                <p>My knowlegde with SQL stems from mySQL stemming from projects that have game me real world application experience</p>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon kql">KQL</div>
-                <h3>KQL</h3>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon js">JS</div>
-                <h3>JavaScript / Node.js</h3>
-                <p>My knowledge encompasses the fundamental concepts of JavaScript such as variables, data types, operators, control structures, functions, and events. Additionally, I am skilled in advanced topics like asynchronous programming with callbacks, promises, and async/await.</p>
-            </div>
+        <!-- Projects + Research share one light panel that slides over the dark stage. -->
+        <div class="sheet">
+
+            <!-- ===================== Projects ===================== -->
+            <section id="projects" class="section" aria-labelledby="projects-title">
+                <header class="section-head">
+                    <p class="kicker">// 02</p>
+                    <h2 id="projects-title">Projects</h2>
+                </header>
+
+                <div class="projects-grid">
+                    <article class="project-card reveal" tabindex="0" data-link="#" data-demo="anomaly" aria-labelledby="p1-title">
+                        <div class="project-media" aria-hidden="true">
+                            <span class="project-initials">NAD</span>
+                            <img src="project-1.jpg" alt="" loading="lazy" decoding="async" width="800" height="500" onerror="this.remove()">
+                        </div>
+                        <div class="project-body">
+                            <h3 id="p1-title">Network Anomaly Detection (GAN vs VAE)</h3>
+                            <p class="project-desc">Zeek sensors on a Raspberry Pi feed generative models trained on normal traffic, tested against six simulated attacks at a fixed 5% false-positive rate and run as a daily alerter with low/medium/high risk tiers.</p>
+                            <p class="project-tech">Python · PyTorch · Zeek · Raspberry Pi</p>
+                            <p class="demo-hint" aria-hidden="true"><span>▶</span> Try the demo</p>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal" tabindex="0" data-link="#" data-demo="siem" aria-labelledby="p2-title">
+                        <div class="project-media" aria-hidden="true">
+                            <span class="project-initials">SIEM</span>
+                            <img src="project-2.jpg" alt="" loading="lazy" decoding="async" width="800" height="500" onerror="this.remove()">
+                        </div>
+                        <div class="project-body">
+                            <h3 id="p2-title">SIEM Implementation &amp; Log Analysis</h3>
+                            <p class="project-desc">Honeypot VM on Azure feeding Microsoft Sentinel, with KQL normalization into a Failed_Logins_CL table and an attacker-geolocation workbook.</p>
+                            <p class="project-tech">Microsoft Sentinel · Azure · KQL</p>
+                            <p class="demo-hint" aria-hidden="true"><span>▶</span> Try the demo</p>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal" tabindex="0" data-link="#" data-demo="homelab" aria-labelledby="p3-title">
+                        <div class="project-media" aria-hidden="true">
+                            <span class="project-initials">VSL</span>
+                            <img src="project-3.jpg" alt="" loading="lazy" decoding="async" width="800" height="500" onerror="this.remove()">
+                        </div>
+                        <div class="project-body">
+                            <h3 id="p3-title">Virtualized Security Home Lab</h3>
+                            <p class="project-desc">An AD/DNS domain controller, a domain-joined workstation, a Metasploitable2 target and a Kali attack box on an isolated network.</p>
+                            <p class="project-tech">VMware · Kali · Windows Server · Tailscale</p>
+                            <p class="demo-hint" aria-hidden="true"><span>▶</span> Try the demo</p>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal" tabindex="0" data-link="#" data-demo="quantum-chess" aria-labelledby="p4-title">
+                        <div class="project-media" aria-hidden="true">
+                            <span class="project-initials">QC</span>
+                            <img src="project-4.jpg" alt="" loading="lazy" decoding="async" width="800" height="500" onerror="this.remove()">
+                        </div>
+                        <div class="project-body">
+                            <h3 id="p4-title">Quantum Chess</h3>
+                            <p class="project-desc">I owned the UI and visualization and integrated IBM Quantum Runtime.</p>
+                            <p class="project-tech">Python · Pygame · Qiskit · IBM Quantum</p>
+                            <p class="demo-hint" aria-hidden="true"><span>▶</span> Try the demo</p>
+                        </div>
+                    </article>
+
+                    <a class="project-card project-card--next reveal" href="#contact">
+                        <span class="next-plus" aria-hidden="true">+</span>
+                        <span class="next-title">Your project next</span>
+                        <span class="next-sub">Let's build something secure. Get in touch →</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ===================== Research ===================== -->
+            <section id="research" class="section" aria-labelledby="research-title">
+                <header class="section-head">
+                    <p class="kicker">// 03</p>
+                    <h2 id="research-title">Research</h2>
+                </header>
+
+                <div class="research-grid">
+                    <article class="research-card reveal" tabindex="0" data-link="#" data-demo="mcp-trust" aria-labelledby="r1-title">
+                        <div class="research-media research-media--diagram" aria-hidden="true">
+                            <img src="research-1.jpg" alt="" loading="lazy" decoding="async" width="1240" height="620" onerror="this.parentNode.remove()">
+                        </div>
+                        <p class="research-org">Boise State University · May–Jul 2026</p>
+                        <h3 id="r1-title">NSF REU Fellow: Blockchain &amp; Decentralized Systems</h3>
+                        <p class="research-people">Mentors: Dr. Gaby G. Dagher, Dr. Jun Zhuang</p>
+                        <p>Built <strong>MCP-Trust</strong>, a proxy that screens MCP servers before an agent connects, using a two-pass pipeline and a weighted six-model LLM consensus panel to flag tool poisoning, prompt injection and rug pulls. Authored sections of a paper under submission to ACM CODASPY.</p>
+                        <p class="demo-hint" aria-hidden="true"><span>▶</span> Try the MCP-Trust demo</p>
+                    </article>
+
+                    <article class="research-card reveal" tabindex="0" data-link="#" data-demo="drones" aria-labelledby="r2-title">
+                        <div class="research-media" aria-hidden="true">
+                            <img src="research-2.jpg" alt="" loading="lazy" decoding="async" width="1280" height="640" onerror="this.parentNode.remove()">
+                        </div>
+                        <p class="research-org">Texas Tech University · Aug 2026–Present</p>
+                        <h3 id="r2-title">Undergraduate Researcher: NSF REU in Cyber-Aerial Computing</h3>
+                        <p class="research-people">Wireless Mobile Networking Lab · Advisor: Dr. Sunho Lim</p>
+                        <p>Privacy threats from malicious UAVs, and defenses that use cooperative drones.</p>
+                        <p class="demo-hint" aria-hidden="true"><span>▶</span> Concept simulation &amp; lab log</p>
+                    </article>
+                </div>
+
+                <div class="pubs reveal">
+                    <h3 class="pubs-title">Publications</h3>
+                    <!--
+                        One <li class="pub"> per paper. Leave any field empty and it is hidden (with its punctuation).
+                        Fields: authors, title, status, venue, year, doi (link), pdf (link), bibtex (inside <template>).
+                        Example once accepted:
+                        <li class="pub">
+                            <span class="pub-authors">J. Longoria, A. Author, and B. Author</span>
+                            <span class="pub-title">Paper Title Here</span>
+                            <span class="pub-status"></span>
+                            <span class="pub-venue">in Proc. ACM CODASPY</span>
+                            <span class="pub-year">2027</span>
+                            <a class="pub-link pub-doi" href="https://doi.org/10.1145/xxxxxxx">DOI</a>
+                            <a class="pub-link pub-pdf" href="paper.pdf">PDF</a>
+                            <template class="pub-bibtex">@inproceedings{longoria2027, ...}</template>
+                        </li>
+                    -->
+                    <ol class="pub-list">
+                        <li class="pub">
+                            <span class="pub-authors">J. Longoria et al.</span>
+                            <span class="pub-title">[Title withheld during review]</span>
+                            <span class="pub-status">under submission to</span>
+                            <span class="pub-venue">ACM CODASPY</span>
+                            <span class="pub-year">2027</span>
+                            <a class="pub-link pub-doi" href="">DOI</a>
+                            <a class="pub-link pub-pdf" href="">PDF</a>
+                            <template class="pub-bibtex"></template>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="facts-strip reveal">
+                    <div class="fact">
+                        <h3 class="fact-title">Education</h3>
+                        <p><strong>B.S. Computer Science</strong>, Cybersecurity concentration, Math minor · Texas Tech University · May 2027 · GPA 3.828</p>
+                        <p class="fact-sub">President's List (Spring 2026) · Dean's List (Fall 2025) · W. Phillips IMPACT Transfer Scholarship · HSF Scholar</p>
+                    </div>
+                    <div class="fact">
+                        <h3 class="fact-title">Certifications</h3>
+                        <ul>
+                            <li>Microsoft Azure Fundamentals (AZ-900)</li>
+                            <li>LetsDefend Cybersecurity Basics</li>
+                            <li>AWS Intro to Cloud</li>
+                        </ul>
+                    </div>
+                    <div class="fact">
+                        <h3 class="fact-title">Activities</h3>
+                        <ul>
+                            <li>Instructor, Knight Raiders Chess Club</li>
+                            <li>Phi Sigma Pi National Honor Fraternity</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
         </div>
 
-        <h3 class="subsection-title">Security &amp; Cloud Tools</h3>
-        <div class="tools-grid">
-            <div class="skill-card tool"><h3>Microsoft Sentinel</h3></div>
-            <div class="skill-card tool"><h3>Wireshark</h3></div>
-            <div class="skill-card tool"><h3>Metasploit</h3></div>
-            <div class="skill-card tool"><h3>Kali Linux</h3></div>
-            <div class="skill-card tool"><h3>Active Directory</h3></div>
-            <div class="skill-card tool"><h3>Azure</h3></div>
-            <div class="skill-card tool"><h3>AWS</h3></div>
-            <div class="skill-card tool"><h3>Docker</h3></div>
-            <div class="skill-card tool"><h3>VMware</h3></div>
-        </div>
-    </section>
+        <!-- ===================== Contact ===================== -->
+        <section id="contact" class="contact" aria-labelledby="contact-title">
+            <div class="contact-inner">
+                <div class="contact-copy">
+                    <p class="kicker">// 04 · Contact</p>
+                    <h2 id="contact-title" class="contact-title">Let's secure something together.</h2>
+                    <p class="contact-sub">Open to SOC, detection engineering and security research roles. The fastest way to reach me is email.</p>
 
-    <!-- Education Section -->
-    <section id="education">
-        <h2 class="section-title">Education</h2>
-        <div class="card">
-            <h3>B.S. Computer Science, Cybersecurity Concentration, Minor in Mathematics</h3>
-            <p><strong>Texas Tech University</strong></p>
-            <p>Expected graduation: May 2027 • GPA: 3.828/4.0</p>
-            <p>Honors: President's List (Spring 2026), Dean's List (Fall 2025), W. Phillips IMPACT Transfer Scholarship, HSF Scholar</p>
-        </div>
-        <div class="card">
-            <h3>Associate Degree in Computer Science</h3>
-            <p><strong>Austin Community College</strong></p>
-            <p>I earned an Associate Degree in Computer Science at Austin Community College, which involved comprehensive coursework in programming, data structures, algorithms, and computer systems. During my studies, I gained hands-on experience with various programming languages, software development methodologies, and network technologies, providing me with a strong foundation for a career in technology and software development.</p>
-        </div>
-        <div class="card">
-            <h3>Certificate in Cybersecurity Basics</h3>
-            <p><strong>Google</strong></p>
-            <p>This experience provided a strong entry-level foundation in security operations and defense, focusing on the core principles and practical tools used by cybersecurity analysts.</p>
-        </div>
-        <div class="card">
-            <h3>Certificate in AWS Cloud</h3>
-            <p><strong>Amazon Web Services</strong></p>
-            <p>This is the foundational, entry-level certification from Amazon Web Services. It is ideal for individuals from both technical and non-technical backgrounds who need to demonstrate a high-level, overall understanding of the AWS Cloud.</p>
-        </div>
-        <div class="card">
-            <h3>Azure Fundamentals (AZ-900)</h3>
-            <p><strong>Microsoft</strong></p>
-        </div>
-        <div class="card">
-            <h3>Cybersecurity Basics</h3>
-            <p><strong>LetsDefend</strong></p>
-        </div>
+                    <ul class="contact-links">
+                        <li>
+                            <a class="round-btn" href="mailto:Joshualongoria25@gmail.com">
+                                <span class="round-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                                </span>
+                                <span class="round-label">Email</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="round-btn" href="https://github.com/JoshuaLongoria" target="_blank" rel="noopener">
+                                <span class="round-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                                </span>
+                                <span class="round-label">GitHub</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="round-btn" href="https://www.linkedin.com/in/joshua-jcl777/" target="_blank" rel="noopener">
+                                <span class="round-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5 2.5 2.5 0 0 1 .02-5zM3 9h4v12H3zM9.5 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.55 4.78 5.87V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21h-4.2z"/></svg>
+                                </span>
+                                <span class="round-label">LinkedIn</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="round-btn round-btn--accent" href="resume.pdf" target="_blank" rel="noopener">
+                                <span class="round-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+                                </span>
+                                <span class="round-label">Résumé</span>
+                            </a>
+                        </li>
+                    </ul>
 
-        <h3 class="subsection-title">Leadership &amp; Activities</h3>
-        <div class="card">
-            <h3>Phi Sigma Pi National Honor Fraternity</h3>
-            <p>2025 – Present</p>
-        </div>
-        <div class="card">
-            <h3>Instructor, Knight Raiders Chess Club</h3>
-            <p>2025 – Present</p>
-        </div>
-    </section>
+                    <p class="contact-email"><a href="mailto:Joshualongoria25@gmail.com">Joshualongoria25@gmail.com</a></p>
+                </div>
 
-    <!-- Research Section -->
-    <section id="research">
-        <h2 class="section-title">Research</h2>
-        <div class="card">
-            <h3>Undergraduate Researcher, NSF REU — Cyber-Aerial Computing</h3>
-            <p><strong>Wireless Mobile Networking Lab, Texas Tech University</strong></p>
-            <p>Aug 2026 – Present • Advisor: Dr. Sunho Lim</p>
-            <p>Investigating privacy threats from malicious UAVs and defenses using cooperative drones. Building a Crazyflie 2.x / Crazyradio micro-drone testbed for flight and radio experiments.</p>
-        </div>
-        <div class="card">
-            <h3>NSF REU Fellow — Blockchain &amp; Decentralized Systems</h3>
-            <p><strong>Boise State University</strong></p>
-            <p>May – Jul 2026 • Mentors: Dr. Gaby G. Dagher and Dr. Jun Zhuang</p>
-            <p>Researched MCP server security in educational settings. Built MCP-Trust, a proxy that screens MCP servers before an agent connects, using a two-pass pipeline and a weighted six-model LLM consensus panel to flag tool poisoning, prompt injection and rug pulls. Co-authored a paper under submission to AsiaCCS.</p>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects">
-        <h2 class="section-title">Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card" data-link="#">
-                <h3>SIEM Implementation and Log Analysis</h3>
-                <p class="project-tech">Microsoft Sentinel • Azure • KQL</p>
-                <p>Deployed Microsoft Sentinel on Azure with an internet-facing honeypot VM. Built a DCR pipeline with KQL transforms that normalize failed logons into a custom Failed_Logins_CL table, and a Workbook dashboard mapping attacker geolocation over time.</p>
+                <!-- Crossed-arms avatar renders here when 3D is on (hidden otherwise). -->
+                <div class="contact-visual" id="contact-visual" aria-hidden="true"></div>
             </div>
-            <div class="project-card" data-link="#">
-                <h3>Virtualized Security Home Lab</h3>
-                <p class="project-tech">VMware • Kali Linux • Windows Server • Tailscale</p>
-                <p>Windows Server domain controller with AD/DNS, a domain-joined workstation, a Metasploitable2 target and a Kali attack box on an isolated network, with remote SSH across hosts over Tailscale.</p>
-            </div>
-            <div class="project-card" data-link="#">
-                <h3>Quantum Chess</h3>
-                <p class="project-tech">Python • Pygame • Qiskit • IBM Quantum</p>
-                <p>Three-person project where I owned UI and visualization: board rendering, ghost pieces for superposed states and a hardware/simulator toggle. Integrated IBM Quantum Runtime and am now the primary maintainer.</p>
-            </div>
-        </div>
-    </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
-        <h2 class="section-title">Contact</h2>
-        <div class="contact-grid">
-            <div class="contact-item">
-                <h3>Email</h3>
-                <p>Get in touch via email for opportunities and collaborations</p>
-                <p>Joshualongoria25@gmail.com</p>
-            </div>
-            <div class="contact-item" onclick="window.open('https://www.linkedin.com/in/joshua-jcl777/')">
-                <h3>LinkedIn</h3>
-                <p>Connect with me professionally on LinkedIn</p>
-            </div>
+            <footer class="site-footer">
+                <p>© 2026 Joshua Longoria · Lubbock, TX</p>
+                <p><a href="#home">Back to top ↑</a></p>
+            </footer>
+        </section>
+    </main>
+    <!-- ===================== Demo modal (one dialog, filled per card) ===================== -->
+    <dialog class="demo-modal" id="demo-modal" aria-labelledby="demo-title">
+        <div class="demo-shell">
+            <header class="demo-head">
+                <div class="demo-head-text">
+                    <p class="demo-tag"><span class="demo-tag-dot" aria-hidden="true"></span><span class="demo-tag-text">Simulated demo · sample data</span></p>
+                    <h2 id="demo-title" class="demo-title" tabindex="-1">Demo</h2>
+                </div>
+                <div class="demo-actions">
+                    <a class="demo-gh" href="#" target="_blank" rel="noopener" hidden>
+                        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                        GitHub
+                    </a>
+                    <button class="demo-close" type="button" aria-label="Close demo">
+                        <svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+                    </button>
+                </div>
+            </header>
+            <div class="demo-body" id="demo-body"></div>
         </div>
-    </section>
-
-    <script src="portfolio_js.js"></script>
+    </dialog>
 </body>
 </html>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500">
+  <!-- MCP workflow, re-laid out at 2:1 for the research card (from Joshua's draw.io figure).
+       Rendered to research-1.jpg. -->
+  <defs>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #1a1a1a; }
+      .title { font-weight: 800; font-size: 26px; }
+      .box-title { font-weight: 800; font-size: 25px; }
+      .sub { font-size: 17px; fill: #444; }
+      .lbl { font-size: 17px; fill: #333; }
+      .orange { fill: #c97a10; font-weight: 600; }
+      .box { fill: #e9e9e9; stroke: #4a4a4a; stroke-width: 2; }
+      .inner { fill: #fff; stroke: #4a4a4a; stroke-width: 2; }
+      .arrow { stroke: #2a2a2a; stroke-width: 2.2; fill: none; }
+      .oarrow { stroke: #e69b2b; stroke-width: 2.4; fill: none; stroke-dasharray: 7 6; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2a2a2a"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e69b2b"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="500" fill="#ffffff"/>
+
+  <!-- Prompt bubble -->
+  <path d="M28 22 H 224 L 238 36 V 150 H 92 L 76 176 L 78 150 H 28 Z" fill="#fff" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="40" y="48" class="lbl" font-weight="700">Prompt:</text>
+  <text x="40" y="72" class="lbl">“Can you send an email</text>
+  <text x="40" y="94" class="lbl">to my boss saying that</text>
+  <text x="40" y="116" class="lbl">I’m running late to</text>
+  <text x="40" y="138" class="lbl">work?”</text>
+
+  <!-- User -->
+  <circle cx="90" cy="218" r="22" fill="#fff" stroke="#4a4a4a" stroke-width="2.2"/>
+  <path d="M52 292 C 52 262, 68 246, 90 246 C 112 246, 128 262, 128 292 Z" fill="#fff" stroke="#4a4a4a" stroke-width="2.2"/>
+  <text x="90" y="320" class="lbl" text-anchor="middle" font-weight="600">User</text>
+
+
+  <!-- MCP Workflow region -->
+  <rect x="250" y="40" width="552" height="414" rx="24" fill="#fafafa" stroke="#6a6a6a" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="526" y="76" class="title" text-anchor="middle">MCP Workflow</text>
+
+  <!-- MCP Host -->
+  <rect x="272" y="100" width="226" height="232" rx="16" class="box"/>
+  <text x="385" y="138" class="box-title" text-anchor="middle">MCP Host</text>
+  <text x="385" y="164" class="sub" text-anchor="middle">Chat app, IDE,</text>
+  <text x="385" y="186" class="sub" text-anchor="middle">or AI agent</text>
+  <rect x="292" y="246" width="186" height="54" rx="10" class="inner"/>
+  <text x="385" y="280" class="lbl" text-anchor="middle" font-weight="700" font-size="19">MCP Client</text>
+
+  <!-- MCP Server -->
+  <rect x="608" y="100" width="174" height="232" rx="16" class="box"/>
+  <text x="695" y="138" class="box-title" text-anchor="middle">MCP Server</text>
+  <text x="695" y="164" class="sub" text-anchor="middle">e.g. GitHub,</text>
+  <text x="695" y="186" class="sub" text-anchor="middle">Gmail</text>
+  <rect x="628" y="246" width="134" height="54" rx="10" class="inner"/>
+  <text x="695" y="280" class="lbl" text-anchor="middle" font-weight="700" font-size="19">Tools</text>
+
+  <!-- Prompt arrow -->
+  <path d="M134 268 H 268" class="oarrow" marker-end="url(#o)"/>
+  <text x="200" y="258" class="lbl orange" text-anchor="middle">Prompt</text>
+
+  <!-- Response / Request -->
+  <path d="M606 212 H 500" class="arrow" marker-end="url(#a)"/>
+  <text x="553" y="202" class="lbl" text-anchor="middle">Response</text>
+  <path d="M478 273 H 604" class="arrow" marker-end="url(#a)"/>
+  <text x="553" y="263" class="lbl" text-anchor="middle">Request</text>
+
+  <!-- Tool selection -->
+  <path d="M385 302 V 392 H 695 V 304" class="oarrow" marker-end="url(#o)"/>
+  <text x="540" y="420" class="lbl orange" text-anchor="middle">Tool selection</text>
+
+  <!-- Data source -->
+  <rect x="842" y="150" width="146" height="96" rx="14" class="inner"/>
+  <text x="915" y="184" class="lbl" text-anchor="middle" font-weight="800" font-size="20">Data Source</text>
+  <text x="915" y="208" class="sub" text-anchor="middle" font-size="15">Web, DB,</text>
+  <text x="915" y="228" class="sub" text-anchor="middle" font-size="15">local files</text>
+  <path d="M786 198 H 838" class="arrow" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="915" y="272" class="lbl" text-anchor="middle" font-size="16">API invocation</text>
+</svg>
